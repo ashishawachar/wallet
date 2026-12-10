@@ -1,0 +1,2 @@
+# wallet
+AI wallet application
