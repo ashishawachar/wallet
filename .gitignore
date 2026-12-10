@@ -1,0 +1,14 @@
+node_modules/
+.next/
+__pycache__/
+*.pyc
+.venv/
+*.db
+.env
+uploads/
+dist/
+.pytest_cache/
+.DS_Store
+
+.playwright-mcp/
+*.db

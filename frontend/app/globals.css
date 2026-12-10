@@ -1,0 +1,826 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Font family names as plain strings — the actual webfonts are loaded
+     on demand by lib/themeFonts.ts (one <link> per world, not 14 upfront).
+     --f-inter stays the next/font var (self-hosted, always loaded). */
+  --f-shantell: "Shantell Sans";
+  --f-fredoka: "Fredoka";
+  --f-patrick: "Patrick Hand";
+  --f-kalam: "Kalam";
+  --f-gloria: "Gloria Hallelujah";
+  --f-chewy: "Chewy";
+  --f-caveat: "Caveat";
+  --t-pirata: "Pirata One";
+  --t-press: "Press Start 2P";
+  --p-fraunces: "Fraunces";
+  --p-public: "Public Sans";
+  --p-cormorant: "Cormorant Garamond";
+  --p-sourcesans: "Source Sans 3";
+  --p-sourceserif: "Source Serif 4";
+  --p-spectral: "Spectral";
+  --p-worksans: "Work Sans";
+  --p-lato: "Lato";
+  --p-grotesk: "Space Grotesk";
+  --p-dmsans: "DM Sans";
+  --p-playfair: "Playfair Display";
+  --p-ibmplex: "IBM Plex Sans";
+  --p-newsreader: "Newsreader";
+  --p-sora: "Sora";
+  --p-manrope: "Manrope";
+  --p-archivo: "Archivo";
+  --p-nunito: "Nunito Sans";
+  --p-lexend: "Lexend";
+  --p-marcellus: "Marcellus";
+  --t-cinzel-dec: "Cinzel Decorative";
+  --t-cinzel: "Cinzel";
+  --t-elite: "Special Elite";
+  --t-uncial: "Uncial Antiqua";
+
+  /* active font pack - the picker swaps these two */
+  --font-body: var(--f-shantell);
+  --font-head: var(--f-chewy);
+  --font-sans: var(--font-body), "Comic Sans MS", "Trebuchet MS", sans-serif;
+  --font-display: var(--font-head), "Comic Sans MS", "Segoe Print", cursive;
+  /* cartoon pop palette - bright sticker colors, same in light & dark */
+  --pop-1: 255 107 107;     /* coral */
+  --pop-2: 32 201 151;      /* teal */
+  --pop-3: 255 196 0;       /* sunshine */
+  --pop-4: 151 117 250;     /* grape */
+  /* light - neutral */
+  --bg: 247 247 250;
+  --surface: 255 255 255;
+  --card: 255 255 255;
+  --border: 228 228 236;
+  --ink: 17 17 24;
+  --muted: 108 108 122;
+  --accent: 79 70 229;      /* indigo-600 */
+  --up: 5 150 105;          /* emerald-600 */
+  --down: 225 29 72;        /* rose-600 */
+}
+
+.dark {
+  --bg: 10 10 14;
+  --surface: 20 20 27;
+  --card: 26 26 35;
+  --border: 44 44 56;
+  --ink: 244 244 248;
+  --muted: 148 148 165;
+  --accent: 129 140 248;    /* indigo-400 */
+  --up: 52 211 153;
+  --down: 251 113 133;
+}
+
+/* ================= THEMES ================= */
+/* Each theme re-skins every token + font + subtle texture. */
+
+/* --- Gringotts (wizarding bank): emerald & gold, serif --- */
+.theme-wizard {
+  --font-sans: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+  --bg: 244 238 224;          /* parchment */
+  --surface: 250 246 236;
+  --card: 252 249 241;
+  --border: 214 199 168;
+  --ink: 43 33 20;            /* ink brown */
+  --muted: 128 111 82;
+  --accent: 154 114 32;       /* old gold */
+  --up: 46 105 70;
+  --down: 148 46 42;
+}
+.dark.theme-wizard {
+  --bg: 13 26 20;             /* deep vault green */
+  --surface: 19 36 28;
+  --card: 24 44 34;
+  --border: 55 74 58;
+  --ink: 235 226 205;
+  --muted: 152 158 133;
+  --accent: 201 162 39;       /* candlelight gold */
+  --up: 104 178 128;
+  --down: 224 122 110;
+}
+
+/* --- Black Pearl (pirate): deep sea & brass --- */
+.theme-pirate {
+  --font-sans: var(--f-shantell), "Segoe UI", sans-serif;
+  --bg: 227 234 236;
+  --surface: 240 246 247;
+  --card: 246 250 250;
+  --border: 190 207 209;
+  --ink: 16 42 48;
+  --muted: 94 122 128;
+  --accent: 15 118 110;       /* deep teal */
+  --up: 34 130 90;
+  --down: 178 58 58;
+}
+.dark.theme-pirate {
+  --bg: 7 22 28;              /* night sea */
+  --surface: 12 33 41;
+  --card: 16 42 52;
+  --border: 40 70 80;
+  --ink: 226 236 234;
+  --muted: 128 158 162;
+  --accent: 212 162 74;       /* brass */
+  --up: 82 186 133;
+  --down: 233 112 112;
+}
+
+/* --- Codex (Da Vinci): ink on parchment, sketch feel --- */
+.theme-vinci {
+  --font-sans: Georgia, "Times New Roman", serif;
+  --bg: 242 234 220;
+  --surface: 248 242 230;
+  --card: 250 245 235;
+  --border: 201 187 160;
+  --ink: 58 47 30;
+  --muted: 133 118 92;
+  --accent: 141 74 42;        /* burnt sienna */
+  --up: 91 114 60;
+  --down: 154 58 44;
+}
+.dark.theme-vinci {
+  --bg: 30 24 17;
+  --surface: 39 31 22;
+  --card: 45 37 27;
+  --border: 82 68 48;
+  --ink: 234 222 200;
+  --muted: 158 142 114;
+  --accent: 198 120 74;
+  --up: 148 172 106;
+  --down: 216 122 100;
+}
+
+/* --- Neon (cyberpunk arcade) --- */
+.theme-neon {
+  --font-sans: var(--f-shantell), "Segoe UI", system-ui, sans-serif;
+  --bg: 236 240 246;
+  --surface: 246 248 252;
+  --card: 255 255 255;
+  --border: 208 216 230;
+  --ink: 18 22 40;
+  --muted: 96 106 138;
+  --accent: 6 148 162;        /* cyan-600 */
+  --up: 5 150 105;
+  --down: 219 39 119;         /* magenta-600 */
+}
+.dark.theme-neon {
+  --bg: 5 8 20;
+  --surface: 12 16 34;
+  --card: 17 22 46;
+  --border: 46 56 100;
+  --ink: 232 236 255;
+  --muted: 126 136 178;
+  --accent: 34 211 238;       /* neon cyan */
+  --up: 52 211 153;
+  --down: 244 114 182;        /* neon pink */
+}
+
+/* --- Hogwarts (Harry Potter): gryffindor scarlet & parchment --- */
+.theme-hogwarts {
+  --font-sans: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+  --bg: 245 238 226;
+  --surface: 251 246 236;
+  --card: 253 249 240;
+  --border: 216 199 168;
+  --ink: 42 28 24;
+  --muted: 127 106 88;
+  --accent: 122 31 34;        /* gryffindor scarlet */
+  --up: 62 108 74;
+  --down: 160 60 50;
+}
+.dark.theme-hogwarts {
+  --bg: 24 12 16;             /* common-room dark */
+  --surface: 34 20 26;
+  --card: 42 26 32;
+  --border: 80 52 58;
+  --ink: 238 226 210;
+  --muted: 160 138 130;
+  --accent: 212 175 55;       /* enchanted gold */
+  --up: 110 178 118;
+  --down: 230 118 104;
+}
+
+/* --- Iron Bank of Braavos (Game of Thrones): cold steel & ice --- */
+.theme-thrones {
+  --font-sans: "Palatino Linotype", Palatino, Georgia, serif;
+  --bg: 236 239 243;
+  --surface: 245 247 250;
+  --card: 251 252 254;
+  --border: 199 207 216;
+  --ink: 24 32 44;
+  --muted: 104 116 132;
+  --accent: 61 90 128;        /* steel blue */
+  --up: 52 110 84;
+  --down: 158 52 52;
+}
+.dark.theme-thrones {
+  --bg: 8 11 16;              /* north of the wall */
+  --surface: 14 19 27;
+  --card: 19 26 36;
+  --border: 44 56 72;
+  --ink: 226 232 240;
+  --muted: 136 148 164;
+  --accent: 143 168 201;      /* valyrian steel */
+  --up: 96 168 128;
+  --down: 218 112 112;
+}
+
+/* --- 221B (Sherlock Holmes): fog, tweed & gaslight --- */
+.theme-sherlock {
+  --font-sans: var(--f-shantell), Georgia, serif;
+  --bg: 237 234 228;
+  --surface: 245 243 238;
+  --card: 249 247 242;
+  --border: 205 198 184;
+  --ink: 38 34 28;
+  --muted: 117 108 92;
+  --accent: 93 74 54;         /* tweed brown */
+  --up: 74 102 66;
+  --down: 146 56 46;
+}
+.dark.theme-sherlock {
+  --bg: 20 17 13;             /* gaslit study */
+  --surface: 29 25 19;
+  --card: 35 30 23;
+  --border: 72 62 46;
+  --ink: 232 224 208;
+  --muted: 154 142 120;
+  --accent: 212 162 74;       /* amber gaslight */
+  --up: 140 168 106;
+  --down: 210 116 100;
+}
+
+/* --- Gondor / The Shire (LOTR): forest green & ring-gold --- */
+.theme-rings {
+  --font-sans: "Palatino Linotype", Palatino, Georgia, serif;
+  --bg: 238 242 230;
+  --surface: 246 249 240;
+  --card: 250 252 245;
+  --border: 203 214 186;
+  --ink: 37 50 31;
+  --muted: 110 126 96;
+  --accent: 74 107 58;        /* shire green */
+  --up: 56 118 66;
+  --down: 152 62 48;
+}
+.dark.theme-rings {
+  --bg: 10 20 12;             /* deep forest */
+  --surface: 16 30 19;
+  --card: 21 37 25;
+  --border: 48 72 52;
+  --ink: 228 236 218;
+  --muted: 140 160 132;
+  --accent: 212 169 74;       /* ring-gold */
+  --up: 108 176 118;
+  --down: 220 120 104;
+}
+
+/* --- Mono: pure black & white, editorial --- */
+.theme-mono {
+  --bg: 247 247 245;
+  --surface: 255 255 255;
+  --card: 255 255 255;
+  --border: 225 225 222;
+  --ink: 17 17 17;
+  --muted: 110 110 110;
+  --accent: 17 17 17;
+  --up: 22 120 80;
+  --down: 190 40 40;
+}
+.dark.theme-mono {
+  --bg: 8 8 8;
+  --surface: 16 16 16;
+  --card: 22 22 22;
+  --border: 48 48 48;
+  --ink: 245 245 245;
+  --muted: 150 150 150;
+  --accent: 245 245 245;
+  --up: 96 200 140;
+  --down: 240 110 110;
+}
+.theme-mono .btn-primary, .theme-mono .bubble-user { color: rgb(var(--bg)); }
+
+/* --- Sakura: blossom pink & matcha, soft spring --- */
+.theme-sakura {
+  --bg: 253 244 246;
+  --surface: 255 250 251;
+  --card: 255 255 255;
+  --border: 240 214 222;
+  --ink: 58 38 48;
+  --muted: 140 108 122;
+  --accent: 219 84 128;      /* blossom */
+  --up: 94 150 96;           /* matcha */
+  --down: 200 70 70;
+}
+.dark.theme-sakura {
+  --bg: 24 14 20;
+  --surface: 34 20 28;
+  --card: 42 26 35;
+  --border: 78 50 64;
+  --ink: 248 232 238;
+  --muted: 176 142 158;
+  --accent: 244 126 166;
+  --up: 140 200 140;
+  --down: 240 120 120;
+}
+
+/* --- Space: deep navy, starlight, nebula violet --- */
+.theme-space {
+  --bg: 236 240 250;
+  --surface: 246 248 255;
+  --card: 255 255 255;
+  --border: 208 216 240;
+  --ink: 22 26 52;
+  --muted: 98 106 140;
+  --accent: 92 84 220;      /* nebula */
+  --up: 22 160 130;
+  --down: 220 70 100;
+}
+.dark.theme-space {
+  --bg: 6 8 22;
+  --surface: 12 15 34;
+  --card: 18 22 46;
+  --border: 44 52 92;
+  --ink: 232 236 255;
+  --muted: 140 150 190;
+  --accent: 140 130 255;
+  --up: 80 220 180;
+  --down: 255 110 140;
+}
+
+/* --- Stark (Iron Man): iron red + arc-reactor gold on steel --- */
+.theme-stark {
+  --font-sans: var(--f-inter), -apple-system, "Segoe UI", sans-serif;
+  --bg: 240 239 242;
+  --surface: 248 247 250;
+  --card: 255 255 255;
+  --border: 208 206 214;
+  --ink: 30 26 30;
+  --muted: 112 106 118;
+  --accent: 185 32 42;        /* iron red */
+  --up: 34 140 90;
+  --down: 200 50 40;
+}
+.dark.theme-stark {
+  --bg: 10 9 13;
+  --surface: 17 16 22;
+  --card: 23 22 30;
+  --border: 54 50 66;
+  --ink: 238 234 242;
+  --muted: 148 142 160;
+  --accent: 232 170 60;       /* arc-reactor gold */
+  --up: 92 200 140;
+  --down: 240 105 100;
+}
+
+/* --- Gotham (Batman): charcoal + bat-signal gold --- */
+.theme-gotham {
+  --font-sans: var(--f-inter), -apple-system, "Segoe UI", sans-serif;
+  --bg: 238 239 241;
+  --surface: 246 247 249;
+  --card: 255 255 255;
+  --border: 206 208 214;
+  --ink: 26 28 34;
+  --muted: 106 110 122;
+  --accent: 154 118 18;       /* deep signal gold */
+  --up: 36 130 88;
+  --down: 190 52 46;
+}
+.dark.theme-gotham {
+  --bg: 9 10 13;
+  --surface: 15 17 21;
+  --card: 21 24 30;
+  --border: 48 52 62;
+  --ink: 234 236 242;
+  --muted: 140 146 160;
+  --accent: 244 196 62;       /* bat-signal */
+  --up: 90 200 138;
+  --down: 238 104 98;
+}
+
+/* --- Arrakis (Dune): deep sand + spice --- */
+.theme-arrakis {
+  --font-sans: var(--f-inter), -apple-system, "Segoe UI", sans-serif;
+  --bg: 246 236 218;
+  --surface: 250 242 228;
+  --card: 253 247 236;
+  --border: 216 196 166;
+  --ink: 56 40 24;
+  --muted: 138 116 88;
+  --accent: 204 98 28;        /* spice */
+  --up: 96 132 60;
+  --down: 172 56 40;
+}
+.dark.theme-arrakis {
+  --bg: 22 15 9;
+  --surface: 30 21 13;
+  --card: 38 28 17;
+  --border: 76 58 36;
+  --ink: 240 226 200;
+  --muted: 168 146 112;
+  --accent: 236 142 62;
+  --up: 150 188 100;
+  --down: 228 112 92;
+}
+
+/* --- Galaxy (Star Wars): starfield + saber glow --- */
+.theme-galaxy {
+  --font-sans: var(--f-inter), -apple-system, "Segoe UI", sans-serif;
+  --bg: 234 236 243;
+  --surface: 244 246 251;
+  --card: 255 255 255;
+  --border: 202 208 224;
+  --ink: 22 26 40;
+  --muted: 100 106 130;
+  --accent: 44 96 220;        /* saber blue */
+  --up: 30 140 96;
+  --down: 200 56 62;
+}
+.dark.theme-galaxy {
+  --bg: 5 6 12;
+  --surface: 11 13 20;
+  --card: 16 19 28;
+  --border: 46 52 72;
+  --ink: 236 240 252;
+  --muted: 138 146 172;
+  --accent: 250 204 42;       /* crawl yellow */
+  --up: 96 210 150;
+  --down: 244 106 112;
+}
+.dark.theme-galaxy .btn-primary, .dark.theme-galaxy .bubble-user { color: rgb(var(--bg)); }
+
+/* --- Kung Fu Panda: rice paper, jade palace green --- */
+.theme-panda {
+  --font-sans: var(--f-inter), -apple-system, "Segoe UI", sans-serif;
+  --bg: 246 240 226;
+  --surface: 251 247 236;
+  --card: 255 252 244;
+  --border: 214 200 170;
+  --ink: 44 34 22;
+  --muted: 128 112 88;
+  --accent: 20 122 74;        /* jade */
+  --up: 30 140 84;
+  --down: 188 56 38;
+}
+.dark.theme-panda {
+  --bg: 12 20 15;
+  --surface: 18 28 21;
+  --card: 24 36 28;
+  --border: 52 72 58;
+  --ink: 236 240 226;
+  --muted: 148 162 140;
+  --accent: 96 200 138;       /* lit jade */
+  --up: 110 210 150;
+  --down: 232 110 96;
+}
+
+/* --- Berk (HTTYD): night-fury teal, dragon-eye green --- */
+.theme-dragon {
+  --font-sans: var(--f-inter), -apple-system, "Segoe UI", sans-serif;
+  --bg: 232 240 239;
+  --surface: 242 248 247;
+  --card: 252 254 253;
+  --border: 196 212 208;
+  --ink: 18 32 36;
+  --muted: 96 118 122;
+  --accent: 16 116 96;        /* nordic sea-green */
+  --up: 26 148 92;
+  --down: 196 62 52;
+}
+.dark.theme-dragon {
+  --bg: 7 13 17;
+  --surface: 12 21 26;
+  --card: 17 29 35;
+  --border: 40 62 70;
+  --ink: 226 240 240;
+  --muted: 128 152 156;
+  --accent: 72 200 138;       /* toothless-eye green */
+  --up: 100 216 150;
+  --down: 238 112 106;
+}
+
+/* ================= STYLE AXIS =================
+   Theme = colours + world.  Style = how surfaces are drawn.
+   .style-pro     clean product UI: soft shadows, precise radii, sans type
+   .style-doodle  hand-drawn comic: ink outlines, wobbly radii, paper, handwriting
+   Every component below reads ONLY these tokens.                          */
+
+.style-pro {
+  --r-card: 20px;
+  --r-ctl: 12px;
+  --r-tile: 12px;
+  --bw-card: 1px;
+  --bw-ctl: 1px;
+  --bc-card: rgb(var(--border));
+  --bc-ctl: rgb(var(--border));
+  --sh-card: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px -12px rgb(0 0 0 / 0.12),
+             inset 0 1px 0 rgb(255 255 255 / 0.35);
+  --sh-btn: 0 1px 2px rgb(0 0 0 / 0.08);
+  --sh-lift: 0 14px 36px -16px rgb(0 0 0 / 0.25);
+  --paper: none;
+  --divider: solid;
+  --font-sans: var(--font-pbody), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: var(--font-phead), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --track-title: -0.02em;
+}
+.dark.style-pro {
+  --sh-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -12px rgb(0 0 0 / 0.4),
+             inset 0 1px 0 rgb(255 255 255 / 0.05);
+}
+
+/* per-theme pro typography — a clean body + a characterful display face,
+   same two-font budget doodle gets */
+:root              { --font-phead: var(--f-inter); --font-pbody: var(--f-inter); }
+.style-pro.theme-aura     { --font-phead: var(--p-fraunces);   --font-pbody: var(--p-public); }
+.style-pro.theme-wizard   { --font-phead: var(--p-cormorant);  --font-pbody: var(--p-sourcesans); }
+.style-pro.theme-pirate   { --font-phead: var(--p-spectral);   --font-pbody: var(--p-worksans); }
+.style-pro.theme-vinci    { --font-phead: var(--p-cormorant);  --font-pbody: var(--p-lato); }
+.style-pro.theme-neon     { --font-phead: var(--p-grotesk);    --font-pbody: var(--p-dmsans); }
+.style-pro.theme-hogwarts { --font-phead: var(--p-playfair);   --font-pbody: var(--p-sourceserif); }
+.style-pro.theme-thrones  { --font-phead: var(--p-playfair);   --font-pbody: var(--p-ibmplex); }
+.style-pro.theme-sherlock { --font-phead: var(--p-newsreader); --font-pbody: var(--p-sourceserif); }
+.style-pro.theme-rings    { --font-phead: var(--p-spectral);   --font-pbody: var(--p-public); }
+.style-pro.theme-mono     { --font-phead: var(--p-sora);       --font-pbody: var(--p-manrope); }
+.style-pro.theme-sakura   { --font-phead: var(--p-fraunces);   --font-pbody: var(--p-nunito); }
+.style-pro.theme-space    { --font-phead: var(--p-grotesk);    --font-pbody: var(--p-manrope); }
+.style-pro.theme-stark    { --font-phead: var(--p-archivo);    --font-pbody: var(--p-ibmplex); }
+.style-pro.theme-gotham   { --font-phead: var(--p-marcellus);  --font-pbody: var(--p-worksans); }
+.style-pro.theme-arrakis  { --font-phead: var(--p-fraunces);   --font-pbody: var(--p-lato); }
+.style-pro.theme-galaxy   { --font-phead: var(--p-sora);       --font-pbody: var(--p-dmsans); }
+.style-pro.theme-panda    { --font-phead: var(--p-lexend);     --font-pbody: var(--p-nunito); }
+.style-pro.theme-dragon   { --font-phead: var(--p-marcellus);  --font-pbody: var(--p-sourceserif); }
+/* serif display faces read better a touch tighter at headline sizes */
+.style-pro.theme-wizard .font-display, .style-pro.theme-vinci .font-display,
+.style-pro.theme-hogwarts .font-display, .style-pro.theme-thrones .font-display,
+.style-pro.theme-dragon .font-display { letter-spacing: -0.01em; }
+
+/* pro body packs — user pick overrides the theme's curated body font,
+   exactly like the handwriting packs do for doodle */
+.style-pro.pfont-modern    { --font-pbody: var(--p-public); }
+.style-pro.pfont-humanist  { --font-pbody: var(--p-sourcesans); }
+.style-pro.pfont-technical { --font-pbody: var(--p-ibmplex); }
+.style-pro.pfont-rounded   { --font-pbody: var(--p-nunito); }
+.style-pro.pfont-editorial { --font-pbody: var(--p-sourceserif); }
+
+.style-doodle {
+  --r-card: 28px 14px 30px 14px / 14px 30px 14px 28px;
+  --r-ctl: 16px 8px 18px 8px / 8px 18px 8px 16px;
+  --r-tile: 14px 8px 16px 8px / 8px 16px 8px 14px;
+  --bw-card: 2.5px;
+  --bw-ctl: 2px;
+  --bc-card: rgb(var(--ink));
+  --bc-ctl: rgb(var(--ink) / 0.8);
+  --sh-card: none;
+  --sh-btn: none;
+  --sh-lift: none;
+  --paper: radial-gradient(rgb(var(--ink) / 0.07) 1.2px, transparent 1.6px);
+  --divider: dashed;
+  --font-sans: var(--font-body), "Comic Sans MS", sans-serif;
+  --font-display: var(--font-head), "Comic Sans MS", cursive;
+  --track-title: -0.01em;
+}
+.dark.style-doodle {
+  --bc-card: rgb(var(--ink) / 0.6);
+  --bc-ctl: rgb(var(--ink) / 0.55);
+}
+/* Aura in doodle = warm sketchbook paper */
+.style-doodle.theme-aura:not(.dark) {
+  --bg: 250 244 232; --surface: 255 252 244; --card: 255 255 252;
+  --border: 228 218 200; --ink: 40 34 28; --muted: 122 110 96;
+}
+
+/* handwriting packs (doodle only) */
+.font-sketch   { --font-body: var(--f-shantell); }
+.font-rounded  { --font-body: var(--f-fredoka); }
+.font-notebook { --font-body: var(--f-patrick); }
+.font-marker   { --font-body: var(--f-kalam); }
+.font-chalk    { --font-body: var(--f-gloria); }
+
+/* per-theme heading font (doodle) - titles, numbers, brand */
+:root           { --font-head: var(--f-chewy); }
+.theme-wizard   { --font-head: var(--f-caveat); }
+.theme-pirate   { --font-head: var(--t-pirata); }
+.theme-vinci    { --font-head: var(--f-caveat); }
+.theme-neon     { --font-head: var(--t-press); }
+.theme-hogwarts { --font-head: var(--t-cinzel-dec); }
+.theme-thrones  { --font-head: var(--t-cinzel); }
+.theme-sherlock { --font-head: var(--t-elite); }
+.theme-rings    { --font-head: var(--t-uncial); }
+.theme-mono     { --font-head: var(--f-chewy); }
+.theme-sakura   { --font-head: var(--f-caveat); }
+.theme-space    { --font-head: var(--t-press); }
+.theme-stark    { --font-head: var(--t-cinzel); }
+.theme-gotham   { --font-head: var(--t-elite); }
+.theme-arrakis  { --font-head: var(--t-cinzel-dec); }
+.theme-galaxy   { --font-head: var(--t-press); }
+.theme-panda    { --font-head: var(--f-caveat); }
+.theme-dragon   { --font-head: var(--t-uncial); }
+.style-doodle.theme-neon .h-title,
+.style-doodle.theme-galaxy .h-title,
+.style-doodle.theme-space .h-title { font-size: 20px; letter-spacing: 2px; }
+.style-doodle.theme-neon .stat-hero,
+.style-doodle.theme-galaxy .stat-hero,
+.style-doodle.theme-space .stat-hero { font-size: 24px; }
+/* pixel display font needs a smaller hero figure */
+.style-doodle.theme-neon .hero-amount,
+.style-doodle.theme-galaxy .hero-amount,
+.style-doodle.theme-space .hero-amount { font-size: 30px !important; letter-spacing: 0; }
+
+/* ================= COMPONENTS =================
+   Inside @layer so Tailwind utilities can override (unlayered CSS
+   would otherwise beat every utility class — e.g. pl-9 on .input). */
+@layer components {
+
+/* ---- base ---- */
+html { scroll-behavior: smooth; }
+:focus-visible {
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: 2px;
+}
+body {
+  @apply bg-bg text-ink antialiased;
+  font-family: var(--font-sans);
+  font-feature-settings: "cv02", "cv03", "cv04", "tnum";
+  background-image: var(--paper);
+  background-size: 22px 22px;
+}
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* ================= SURFACES ================= */
+.card {
+  @apply bg-card;
+  border: var(--bw-card) solid var(--bc-card);
+  border-radius: var(--r-card);
+  box-shadow: var(--sh-card);
+}
+.card .divide-border > * + * { border-style: var(--divider); }
+
+.glass {
+  background: rgb(var(--card) / 0.78);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+}
+
+/* ================= CONTROLS ================= */
+.input {
+  @apply w-full bg-surface px-4 py-2.5 text-[15px] outline-none transition placeholder:text-muted;
+  border: var(--bw-ctl) solid var(--bc-ctl);
+  border-radius: var(--r-ctl);
+}
+.input:focus {
+  border-color: rgb(var(--accent));
+  box-shadow: 0 0 0 3px rgb(var(--accent) / 0.18);
+}
+
+.btn {
+  @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold
+         transition disabled:opacity-50 disabled:pointer-events-none;
+  border: var(--bw-ctl) solid var(--bc-ctl);
+  border-radius: var(--r-ctl);
+  box-shadow: var(--sh-btn);
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary { @apply btn bg-accent text-white; border-color: transparent; }
+.style-doodle .btn-primary { border-color: var(--bc-ctl); }
+.btn-primary:hover { filter: brightness(1.06); }
+.ask-ai {
+  background: linear-gradient(135deg,
+    rgb(var(--accent)) 0%,
+    color-mix(in oklab, rgb(var(--accent)) 55%, rgb(168 85 247)) 100%);
+}
+.style-doodle .ask-ai { border: var(--bw-ctl) solid var(--bc-ctl); }
+.btn-outline { @apply btn bg-card text-ink hover:bg-ink/[0.04]; }
+.btn-ghost { @apply btn text-muted hover:text-ink hover:bg-ink/[0.05]; border-color: transparent; box-shadow: none; }
+.btn-danger { @apply btn bg-down text-white; border-color: transparent; }
+.style-doodle .btn-danger { border-color: var(--bc-ctl); }
+
+.chip {
+  @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold;
+}
+.style-doodle .chip { border: 1.5px solid rgb(var(--ink) / 0.4); }
+
+/* sticker tiles for icons */
+.pop-tile {
+  border-radius: var(--r-tile);
+  border: var(--bw-ctl) solid transparent;
+}
+.style-doodle .pop-tile { border-color: rgb(var(--ink) / 0.85); }
+.pop-1 { background: rgb(var(--pop-1) / 0.18); color: rgb(var(--pop-1)); }
+.pop-2 { background: rgb(var(--pop-2) / 0.16); color: rgb(var(--pop-2)); }
+.pop-3 { background: rgb(var(--pop-3) / 0.22); color: rgb(180 130 0); }
+.pop-4 { background: rgb(var(--pop-4) / 0.18); color: rgb(var(--pop-4)); }
+.dark .pop-3 { color: rgb(var(--pop-3)); }
+.pop-accent { background: rgb(var(--accent) / 0.12); color: rgb(var(--accent)); }
+
+/* ================= TYPE ================= */
+.h-title {
+  font-family: var(--font-display);
+  letter-spacing: var(--track-title);
+  @apply text-[28px] font-semibold leading-none;
+}
+.h-section { @apply text-[16px] font-semibold leading-none tracking-tight; }
+.label { @apply text-[11px] font-semibold uppercase tracking-wider text-muted; }
+.stat-hero {
+  font-family: var(--font-display);
+  letter-spacing: var(--track-title);
+  @apply text-[28px] font-semibold sm:text-[32px];
+}
+.font-display { font-family: var(--font-display); }
+/* Display fonts ship a single weight - synthetic bold smears them.
+   Doodle: normal weight, a touch larger, slight positive tracking. */
+.style-doodle .h-title,
+.style-doodle .stat-hero,
+.style-doodle .font-display { font-weight: 400; letter-spacing: 0.01em; -webkit-font-smoothing: antialiased; }
+.style-doodle .h-title { font-size: 34px; }
+.style-doodle .h-section { font-size: 18px; font-weight: 600; }
+.style-doodle .stat-hero { font-size: 34px; }
+.text-gradient {
+  background: linear-gradient(100deg, rgb(var(--accent)) 10%, rgb(var(--up)) 55%, rgb(var(--down)) 95%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* ================= CHAT ================= */
+.bubble-user {
+  @apply bg-accent px-4 py-3 text-white;
+  border: var(--bw-ctl) solid transparent;
+  border-radius: 20px 20px 6px 20px;
+}
+.bubble-ai {
+  @apply bg-card px-4 py-3;
+  border: var(--bw-ctl) solid var(--bc-ctl);
+  border-radius: 20px 20px 20px 6px;
+  box-shadow: var(--sh-btn);
+}
+.style-doodle .bubble-user { border-color: var(--bc-ctl); }
+
+/* ================= DECORATION ================= */
+.gradient-orb {
+  background:
+    radial-gradient(55% 55% at 25% 30%, rgb(var(--accent) / 0.45), transparent 72%),
+    radial-gradient(50% 50% at 78% 30%, rgb(var(--up) / 0.35), transparent 72%),
+    radial-gradient(55% 55% at 62% 85%, rgb(var(--down) / 0.28), transparent 72%);
+}
+.dark .gradient-orb {
+  background:
+    radial-gradient(55% 55% at 25% 30%, rgb(var(--accent) / 0.32), transparent 72%),
+    radial-gradient(50% 50% at 78% 30%, rgb(var(--up) / 0.25), transparent 72%),
+    radial-gradient(55% 55% at 62% 85%, rgb(var(--down) / 0.2), transparent 72%);
+}
+@keyframes orb-spin { to { transform: rotate(360deg); } }
+.orb-ring {
+  position: relative; border-radius: 9999px; padding: 2.5px;
+  background: conic-gradient(from 0deg, rgb(var(--accent)), rgb(var(--up)), rgb(var(--down)), rgb(var(--accent)));
+  animation: orb-spin 8s linear infinite;
+}
+.orb-ring > * { animation: orb-spin 8s linear infinite reverse; }
+@keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.animate-float { animation: floaty 5s ease-in-out infinite; }
+.style-pro .animate-float { animation: none; }
+.lift { @apply transition-all duration-200 hover:-translate-y-0.5; }
+.lift:hover { box-shadow: var(--sh-lift); }
+
+/* shell */
+.rail { box-shadow: var(--sh-card); }
+.style-doodle .rail { border-right-width: var(--bw-card); border-right-color: var(--bc-card); }
+.rail-item { border: var(--bw-ctl) solid transparent; }
+.rail-item:hover { background: rgb(var(--ink) / 0.05); }
+.rail-item-active { background: rgb(var(--accent) / 0.12); }
+.style-doodle .rail-item-active { border-color: var(--bc-ctl); }
+.avatar { border: var(--bw-ctl) solid transparent; }
+.style-doodle .avatar { border-color: var(--bc-ctl); }
+.fab { box-shadow: var(--sh-lift); border: var(--bw-ctl) solid transparent; }
+.style-doodle .fab { border-color: var(--bc-ctl); }
+
+/* doodle-only ornaments hide in pro */
+.style-pro .doodle-only { display: none !important; }
+
+/* skeleton */
+.skel { @apply animate-pulse rounded-lg bg-ink/[0.06] dark:bg-white/10; }
+
+} /* @layer components */
+
+/* dark/light, style and font swaps crossfade (ThemeProvider → startViewTransition) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}
+
+/* scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { @apply rounded-full bg-border; }
+::-webkit-scrollbar-track { background: transparent; }
+.scrollbar-none { scrollbar-width: none; -ms-overflow-style: none; }
+.scrollbar-none::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
